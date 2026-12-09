@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matthew Shaw | Accounting & Finance Portfolio</title>
+  <meta name="description" content="Personal portfolio of Matthew Shaw, Accounting student at Baylor University's Hankamer School of Business." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f2942;
+      --accent: #c59b27;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --accent: #eab308;
+      --border: #334155;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a:focus {
+      color: var(--accent);
+      outline: none;
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Layout Helpers */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 6rem 0 5rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(197, 155, 39, 0.15);
+      color: var(--accent);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 580px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0f172a;
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-row:last-child {
+      border-bottom: none;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .stat-value {
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+    }
+
+    /* About & Skills Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+      color: var(--primary);
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .card ul {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .card li {
+      margin-bottom: 0.45rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Filterable Experience */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active,
+    [data-theme="dark"] .filter-btn:hover {
+      color: #0f172a;
+    }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-date {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .exp-org {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Interactive Assistant (Emerging Tech Feature) */
+    .assistant-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+    }
+
+    .chat-output {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem;
+      min-height: 85px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .contact-card a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .hero, .grid-2, .exp-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 3.5rem 0 3rem;
+      }
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+      nav ul {
+        gap: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo">Matthew<span>Shaw</span></a>
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#assistant">Quick Q&A</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button id="themeToggle" class="theme-btn" aria-label="Toggle Dark Mode">Dark Mode</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Homepage / Hero -->
+    <section id="home" class="hero">
+      <div>
+        <span class="badge">Baylor University · Accounting & CPA Track</span>
+        <h1>Matthew Shaw</h1>
+        <p>
+          Accounting undergraduate at Baylor University's Hankamer School of Business with hands-on experience in financial reporting, Excel automation, and operations analysis. Incoming Finance & Accounting Intern at Halliburton and Audit Intern at Weaver.
+        </p>
+        <div class="cta-group">
+          <a href="#experience" class="btn btn-primary">View Experience</a>
+          <a href="Matthew_Shaw_Resume.pdf" download class="btn btn-outline">Download Resume (PDF)</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Quick Profile Summary">
+        <div class="stat-row">
+          <span class="stat-label">University</span>
+          <span class="stat-value">Baylor University</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Degree</span>
+          <span class="stat-value">B.B.A. Accounting (3.5 GPA)</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">CPA Eligibility</span>
+          <span class="stat-value">May 2028</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Locations</span>
+          <span class="stat-value">Waco, TX & Houston, TX</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Upcoming Roles</span>
+          <span class="stat-value">Halliburton & Weaver</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About Me & Skills -->
+    <section id="about">
+      <h2 class="section-title">About Me & Skills</h2>
+      <p class="section-subtitle">Background, career goals, and technical capabilities.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Background & Goals</h3>
+          <p>
+            Originally from Houston, Texas, I am currently pursuing a B.B.A. in Accounting at Baylor University's Hankamer School of Business, on track for CPA license eligibility in May 2028. In June 2026, I expanded my global business perspective through the Baylor European Business Seminar, visiting six international companies to study how culture shapes corporate strategy.
+          </p>
+          <p style="margin-top: 0.85rem;">
+            My goal is to bridge technical accounting rigor with operational decision-making—gaining both corporate finance experience in the energy sector and public accounting audit experience before earning my CPA license.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Skills & Interests</h3>
+          <p><strong>Technical & Professional Skills:</strong></p>
+          <div class="tag-list">
+            <span class="tag">Microsoft Excel & Macros</span>
+            <span class="tag">Variance Analysis</span>
+            <span class="tag">Account Reconciliation</span>
+            <span class="tag">Financial Reporting</span>
+            <span class="tag">Inventory Control</span>
+            <span class="tag">Budget Management</span>
+            <span class="tag">POS Systems</span>
+            <span class="tag">Team Leadership</span>
+          </div>
+          <p style="margin-top: 1.25rem;"><strong>Personal Interests & Activities:</strong></p>
+          <p style="margin-top: 0.35rem;">
+            Fitness and strength training, cooking and experimenting with new recipes, year-round intramural sports, hiking, and travel.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects & Experience -->
+    <section id="experience">
+      <h2 class="section-title">Experience & Leadership</h2>
+      <p class="section-subtitle">Filter by category to explore my upcoming internships, corporate experience, and leadership roles.</p>
+
+      <div class="filter-bar" role="group" aria-label="Filter Experience">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="upcoming">Upcoming Internships</button>
+        <button class="filter-btn" data-filter="corporate">Corporate & Finance</button>
+        <button class="filter-btn" data-filter="leadership">Entrepreneurship & Leadership</button>
+      </div>
+
+      <div class="exp-grid">
+        <!-- Halliburton -->
+        <article class="card exp-item" data-category="upcoming corporate">
+          <div class="exp-header">
+            <h3>Finance & Accounting Intern</h3>
+            <span class="exp-date">Summer 2027</span>
+          </div>
+          <div class="exp-org">Halliburton · Houston, TX (Incoming)</div>
+          <ul>
+            <li>Selected to join Halliburton's Finance & Accounting (PSL: Finance) internship program in Houston.</li>
+            <li>Will support corporate financial analysis, reporting workflows, and accounting operations within a Fortune 500 energy services organization.</li>
+          </ul>
+        </article>
+
+        <!-- Weaver -->
+        <article class="card exp-item" data-category="upcoming corporate">
+          <div class="exp-header">
+            <h3>Public Accounting Audit Intern</h3>
+            <span class="exp-date">Spring 2028</span>
+          </div>
+          <div class="exp-org">Weaver · Houston, TX (Incoming)</div>
+          <ul>
+            <li>Accepted offer for a Spring 2028 busy-season Audit internship with Weaver's Houston practice.</li>
+            <li>Will assist engagement teams with financial statement audits, testing internal controls, and client assurance deliverables.</li>
+          </ul>
+        </article>
+
+        <!-- Landry's -->
+        <article class="card exp-item" data-category="corporate">
+          <div class="exp-header">
+            <h3>Operations Analyst Intern</h3>
+            <span class="exp-date">May – Aug 2026</span>
+          </div>
+          <div class="exp-org">Landry's, Inc. (Corporate Office) · Houston, TX</div>
+          <ul>
+            <li>Built an automated daily flash report in Excel using macros to pull sales, guest count, labor percentage, and key operating metrics.</li>
+            <li>Delivered daily variance reports comparing revenue, hourly labor, and per-person average (PPA) against prior-year results.</li>
+            <li>Assisted with accounting adjustments, reconciliations, and trend analysis for operations and finance leadership.</li>
+          </ul>
+        </article>
+
+        <!-- Debris Clean Up Company -->
+        <article class="card exp-item" data-category="leadership">
+          <div class="exp-header">
+            <h3>Founder</h3>
+            <span class="exp-date">Jun – Aug 2024</span>
+          </div>
+          <div class="exp-org">Debris Clean Up Company · Houston, TX</div>
+          <ul>
+            <li>Launched a disaster-response cleanup service following a major Houston storm, managing truck rentals and residential debris removal.</li>
+            <li>Recruited and led a 5-person team—training 2 sales reps and directing a 3-person hauling crew while maintaining strong team morale.</li>
+          </ul>
+        </article>
+
+        <!-- Delta Tau Delta -->
+        <article class="card exp-item" data-category="leadership">
+          <div class="exp-header">
+            <h3>Homecoming Float Chair</h3>
+            <span class="exp-date">Fall 2025</span>
+          </div>
+          <div class="exp-org">Delta Tau Delta Fraternity · Baylor University</div>
+          <ul>
+            <li>Managed a ~$25,000 materials budget and led end-to-end planning and construction of the annual Baylor Homecoming float (12 hrs/week).</li>
+            <li>Coordinated fraternity and sorority build schedules, inventory tracking, safety compliance, and strict parade deadlines.</li>
+          </ul>
+        </article>
+
+        <!-- Study Abroad -->
+        <article class="card exp-item" data-category="corporate">
+          <div class="exp-header">
+            <h3>European Business Seminar</h3>
+            <span class="exp-date">June 2026</span>
+          </div>
+          <div class="exp-org">Baylor Business Study Abroad · Europe</div>
+          <ul>
+            <li>Earned upper-level credit in Marketing and International Business through six on-site corporate visits across Europe.</li>
+            <li>Analyzed how regional cultures and regulatory environments shape multinational operations and strategy.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Q&A Widget (Emerging Tech Feature) -->
+    <section id="assistant">
+      <h2 class="section-title">Interactive Portfolio Q&A</h2>
+      <p class="section-subtitle">Click a question below for an instant summary of my background and qualifications.</p>
+
+      <div class="assistant-box">
+        <div class="prompt-chips">
+          <button class="chip" data-q="internships">What are your upcoming internships?</button>
+          <button class="chip" data-q="excel">Tell me about your Excel & data experience.</button>
+          <button class="chip" data-q="leadership">What leadership experience do you have?</button>
+          <button class="chip" data-q="cpa">When are you CPA eligible?</button>
+        </div>
+        <div id="chatOutput" class="chat-output" aria-live="polite">
+          Select a topic above to see a quick overview tailored for recruiters and peers.
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2 class="section-title">Contact & Resume</h2>
+      <p class="section-subtitle">Feel free to reach out regarding accounting, finance, or networking opportunities.</p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Professional Email</h3>
+          <a href="mailto:matthew_shaw1@baylor.edu">matthew_shaw1@baylor.edu</a>
+        </div>
+        <div class="contact-card">
+          <h3>Networking</h3>
+          <!-- REPLACE THE HREF BELOW WITH YOUR REAL LINKEDIN URL -->
+          <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">Connect on LinkedIn →</a>
+        </div>
+        <div class="contact-card">
+          <h3>Resume (PDF)</h3>
+          <a href="Matthew_Shaw_Resume.pdf" download>Download Resume PDF ↓</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Matthew Shaw · Built with HTML, CSS & JavaScript · Hosted on GitHub Pages</p>
+  </footer>
+
+  <script>
+    // 1. Dark / Light Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+      htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeToggle.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+    });
+
+    // 2. Interactive Experience Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const expItems = document.querySelectorAll('.exp-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        expItems.forEach(item => {
+          const categories = item.getAttribute('data-category');
+          if (filter === 'all' || categories.includes(filter)) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 3. Interactive Recruiter Q&A Assistant
+    const answers = {
+      internships: "I have two upcoming internships in Houston: a Summer 2027 Finance & Accounting internship with Halliburton, followed by a Spring 2028 Public Accounting Audit internship with Weaver.",
+      excel: "During my Operations Analyst internship at Landry's Corporate Office, I built an automated daily flash report in Excel using macros to pull sales, guest count, and labor metrics, and delivered daily variance reports against prior-year results.",
+      leadership: "I founded a 5-person storm debris cleanup company in Houston in Summer 2024 and served as Delta Tau Delta's Homecoming Float Chair at Baylor, managing a ~$25,000 budget and coordinating build schedules.",
+      cpa: "I am pursuing my B.B.A. in Accounting at Baylor University (3.5 GPA) and am on track for CPA license eligibility in May 2028."
+    };
+
+    const chatOutput = document.getElementById('chatOutput');
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const key = chip.getAttribute('data-q');
+        chatOutput.textContent = answers[key];
+      });
+    });
+  </script>
+</body>
+</html>
